@@ -10,24 +10,27 @@
 <body>
     <main class="game">
         <h1>Tic-Tac-Toe (XO)</h1>
+        <p id="status" aria-live="polite">Player X's turn</p>
+
         <div id="board" class="board" aria-label="Tic-Tac-Toe board">
-    <div class="board-row">
-        <button class="cell" type="button" data-index="0" aria-label="Row 1, column 1">&nbsp;</button>
-        <button class="cell" type="button" data-index="1" aria-label="Row 1, column 2">&nbsp;</button>
-        <button class="cell" type="button" data-index="2" aria-label="Row 1, column 3">&nbsp;</button>
-    </div>
-    <div class="board-row">
-        <button class="cell" type="button" data-index="3" aria-label="Row 2, column 1">&nbsp;</button>
-        <button class="cell" type="button" data-index="4" aria-label="Row 2, column 2">&nbsp;</button>
-        <button class="cell" type="button" data-index="5" aria-label="Row 2, column 3">&nbsp;</button>
-    </div>
-    <div class="board-row">
-        <button class="cell" type="button" data-index="6" aria-label="Row 3, column 1">&nbsp;</button>
-        <button class="cell" type="button" data-index="7" aria-label="Row 3, column 2">&nbsp;</button>
-        <button class="cell" type="button" data-index="8" aria-label="Row 3, column 3">&nbsp;</button>
-    </div>
-</div>
-<button id="restart-btn" type="button">Restart</button>
+            <div class="board-row">
+                <button class="cell" type="button" data-index="0" aria-label="Row 1, column 1">&nbsp;</button>
+                <button class="cell" type="button" data-index="1" aria-label="Row 1, column 2">&nbsp;</button>
+                <button class="cell" type="button" data-index="2" aria-label="Row 1, column 3">&nbsp;</button>
+            </div>
+            <div class="board-row">
+                <button class="cell" type="button" data-index="3" aria-label="Row 2, column 1">&nbsp;</button>
+                <button class="cell" type="button" data-index="4" aria-label="Row 2, column 2">&nbsp;</button>
+                <button class="cell" type="button" data-index="5" aria-label="Row 2, column 3">&nbsp;</button>
+            </div>
+            <div class="board-row">
+                <button class="cell" type="button" data-index="6" aria-label="Row 3, column 1">&nbsp;</button>
+                <button class="cell" type="button" data-index="7" aria-label="Row 3, column 2">&nbsp;</button>
+                <button class="cell" type="button" data-index="8" aria-label="Row 3, column 3">&nbsp;</button>
+            </div>
+        </div>
+
+        <button id="restart-btn" type="button">Restart</button>
     </main>
 </body>
 </html>
