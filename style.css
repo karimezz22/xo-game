@@ -169,3 +169,79 @@ button:focus-visible {
     background-color: #3e3655;
     border-color: #bba9ff;
 }
+
+
+/* 7. Scoreboard */
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.score-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 6px;
+    background-color: #252c36;
+    border: 1px solid #363e4a;
+    border-radius: 10px;
+}
+
+.score-card span {
+    font-size: 14px;
+    color: #a6aebb;
+}
+
+.score-card strong {
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+}
+
+.score-x strong {
+    color: #b8f36b;
+}
+
+.score-o strong {
+    color: #bba9ff;
+}
+
+
+/* 8. Round controls */
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#reset-btn {
+    width: 100%;
+    padding: 14px 8px;
+    background-color: #252c36;
+    color: #f4f5ee;
+    border: 1px solid #363e4a;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+#reset-btn:hover {
+    background-color: #303947;
+}
+
+@media (max-width: 360px) {
+    .controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #reset-btn {
+        transition: none;
+    }
+}
