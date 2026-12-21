@@ -35,6 +35,7 @@ button {
 }
 
 
+
 .board {
     display: grid;
     gap: 10px;
@@ -89,6 +90,7 @@ button:focus-visible {
 }
 
 
+
 @media (max-width: 480px) {
     body {
         padding: 16px;
@@ -117,4 +119,34 @@ button:focus-visible {
     #restart-btn {
         transition: none;
     }
+}
+
+
+
+#status {
+    margin: 0 0 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#status[data-player="X"],
+.cell[data-player="X"] {
+    color: #b8f36b;
+}
+
+#status[data-player="O"],
+.cell[data-player="O"] {
+    color: #bba9ff;
+}
+
+
+
+.cell:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.cell:disabled:hover {
+    background-color: #252c36;
+    border-color: #363e4a;
 }
