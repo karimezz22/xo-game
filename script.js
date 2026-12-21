@@ -15,3 +15,26 @@ function switchPlayer() {
 }
 
 updateTurn();
+
+function playMove(index) {
+    // 3. Prevent moves on occupied cells
+    if (board[index] !== "") {
+        return;
+    }
+
+    board[index] = currentPlayer;
+
+    const cell = cells[index];
+    cell.textContent = currentPlayer;
+    cell.dataset.player = currentPlayer;
+    cell.disabled = true;
+
+    switchPlayer();
+}
+
+cells.forEach(function (cell) {
+    cell.addEventListener("click", function () {
+        const index = Number(cell.dataset.index);
+        playMove(index);
+    });
+});
