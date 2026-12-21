@@ -1,3 +1,5 @@
+/* 1. Base styles, colours and page layout */
+
 * {
     box-sizing: border-box;
 }
@@ -35,6 +37,7 @@ button {
 }
 
 
+/* 2. Board, cells, restart button and hover effects */
 
 .board {
     display: grid;
@@ -90,6 +93,7 @@ button:focus-visible {
 }
 
 
+/* 3. Responsive layout and reduced motion */
 
 @media (max-width: 480px) {
     body {
@@ -122,6 +126,7 @@ button:focus-visible {
 }
 
 
+/* 4. Current player and game marks */
 
 #status {
     margin: 0 0 20px;
@@ -140,6 +145,7 @@ button:focus-visible {
 }
 
 
+/* 5. Used cells */
 
 .cell:disabled {
     cursor: default;
@@ -149,4 +155,17 @@ button:focus-visible {
 .cell:disabled:hover {
     background-color: #252c36;
     border-color: #363e4a;
+}
+
+
+/* 6. Highlight the winning line */
+
+.cell.winner[data-player="X"] {
+    background-color: #354632;
+    border-color: #b8f36b;
+}
+
+.cell.winner[data-player="O"] {
+    background-color: #3e3655;
+    border-color: #bba9ff;
 }
