@@ -7,6 +7,16 @@ const board = Array(9).fill("");
 let currentPlayer = "X";
 let gameOver = false;
 
+// 2. Track and display scores
+
+const scores = { X: 0, O: 0, draw: 0 };
+
+function updateScores() {
+    document.getElementById("x-score").textContent = scores.X;
+    document.getElementById("o-score").textContent = scores.O;
+    document.getElementById("draw-score").textContent = scores.draw;
+}
+
 // 1. All possible winning combinations
 
 const winningPatterns = [
@@ -44,6 +54,10 @@ function finishRound(message, player) {
     gameOver = true;
     statusMessage.textContent = message;
     statusMessage.dataset.player = player;
+
+    // 2. Count the result exactly once
+    scores[player]++;
+    updateScores();
 
     cells.forEach(function (cell) {
         cell.disabled = true;
@@ -111,4 +125,41 @@ cells.forEach(function (cell) {
     });
 });
 
+// 3. Restart a round without changing the scores
+
+function restartGame() {
+    board.fill("");
+    currentPlayer = "X";
+    gameOver = false;
+
+    cells.forEach(function (cell, index) {
+        cell.textContent = "";
+        cell.disabled = false;
+        delete cell.dataset.player;
+        cell.classList.remove("winner");
+        cell.setAttribute(
+            "aria-label",
+            "Row " + (Math.floor(index / 3) + 1) +
+            ", column " + (index % 3 + 1)
+        );
+    });
+
+    updateTurn();
+}
+
+// 3. Reset the scores and start a fresh match
+
+function resetScores() {
+    scores.X = 0;
+    scores.O = 0;
+    scores.draw = 0;
+
+    updateScores();
+    restartGame();
+}
+
+document.getElementById("restart-btn").addEventListener("click", restartGame);
+document.getElementById("reset-btn").addEventListener("click", resetScores);
+
+updateScores();
 updateTurn();
