@@ -30,6 +30,60 @@ h1 {
 }
 
 button {
-        font-family: inherit;
+    font-family: inherit;
     cursor: pointer;
+}
+
+
+.board {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.board-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.cell {
+    width: 100%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background-color: #252c36;
+    color: #b8f36b;
+    border: 1px solid #363e4a;
+    border-radius: 12px;
+    font-size: 48px;
+    font-weight: bold;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cell:hover {
+    background-color: #303947;
+    border-color: #b8f36b;
+}
+
+#restart-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #b8f36b;
+    color: #12151b;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+#restart-btn:hover {
+    background-color: #d0ff9b;
+}
+
+button:focus-visible {
+    outline: 3px solid #b8f36b;
+    outline-offset: 3px;
 }
