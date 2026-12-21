@@ -87,3 +87,34 @@ button:focus-visible {
     outline: 3px solid #b8f36b;
     outline-offset: 3px;
 }
+
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    .game {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .board,
+    .board-row {
+        gap: 8px;
+    }
+
+    .cell {
+        font-size: clamp(28px, 10vw, 48px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cell,
+    #restart-btn {
+        transition: none;
+    }
+}
